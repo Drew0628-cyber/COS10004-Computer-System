@@ -1,0 +1,16 @@
+//8.1.1
+      MOV R12,#remaining //Write remaining in register
+      STR R12, .WriteString //Write remaining before 15
+      MOV R0,#15        //Write 15 in register
+      STR R0, .WriteSignedNum //Write 15 in output
+//8.1.2
+      MOV R1,#userInput
+      STR R1, .WriteString //Ask user how many do you want to remove?
+      MOV R2,#num 
+      LDR R2, .InputNum //User input for num
+//8.1.3
+      SUB R0, R0, R2
+      HALT
+remaining: .ASCIZ "Remaining: "
+userInput: .ASCIZ "\nHow Many do you want to remove (1-3)? : "
+num:  .BLOCK 128

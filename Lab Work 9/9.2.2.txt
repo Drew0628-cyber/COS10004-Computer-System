@@ -1,0 +1,15 @@
+      MOV R1, #.PixelScreen 
+      MOV R2, #.red
+      MOV R5, #0
+loop:
+      MOV R3, #0
+loop1:
+      ADD R4, R1, R3
+      STR R2, [R4+R5] 
+      ADD R3,R3,#4 
+      CMP R3, #80
+      BLT loop1
+      ADD R5, R5, #256
+      CMP R5, #2560
+      BLT loop
+      HALT

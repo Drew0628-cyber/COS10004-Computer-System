@@ -1,0 +1,55 @@
+flash:
+      MOV R5, #0
+      BL flashpattern
+      CMP R5, R3
+      BLT rapidflash
+      BEQ cont
+cont:
+      MOV R7, R4
+      BL delay
+      HALT
+drawpixel:
+      PUSH {LR,R1,R2}
+      MOV R1, R0
+      STR R1, .Pixel367
+      MOV R2, R7
+      BL delay
+      POP {LR,R1,R2}
+      RET
+delay:
+      PUSH {R1,R4,R5,R6}
+      MOV R1, R2
+      LDR R4, .Time
+timer:
+      LDR R5, .Time
+      SUB R6, R5, R4
+      CMP R6, R1
+      BLT timer
+      POP {R1,R4,R5,R6}
+      RET
+flashpattern:
+      push {r1,r2}
+      MOV R1, #flashnum
+      STR R1, .WriteString
+      LDR R1, .InputNum
+      STR R1, .WriteSignedNum
+      MOV R2, #delaynum
+      STR R2, .WriteString
+      LDR R2, .InputNum
+      STR R2, .WriteSignedNum
+      MOV R3, R1
+      MOV R4, R2
+      POP {R1,R2}
+      RET
+rapidflash:
+      PUSH {LR,R0}
+      MOV R0, #.green
+      BL drawpixel
+      MOV R0, #.white
+      BL drawpixel
+      ADD R5, R5, #1
+      POP {LR,R0}
+      RET
+      .align 128
+flashnum: .ASCIZ "How many flahses: "
+delaynum: .ASCIZ "\nHow many delays: "

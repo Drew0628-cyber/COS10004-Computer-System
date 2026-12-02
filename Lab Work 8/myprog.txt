@@ -1,0 +1,30 @@
+      MOV R0,#remaining //Write remaining in register
+      MOV R1,#15        //Write 15 in register
+      MOV R2,#userInput
+      MOV R3,#num 
+      MOV R4,#check
+      MOV R5, #space
+loop:
+      STR R1, .WriteSignedNum //Write 15 in output
+      STR R0, .WriteString //Write remaining before 15
+      STR R2, .WriteString //Ask user how many do you want to remove?
+validation: 
+      LDR R3, .InputNum //User input for num
+      CMP R3,#3
+      BGT validate
+      CMP R3,#1
+      BLT validate
+      STR R3, .WriteSignedNum
+substract:
+      SUB R1, R1, R3 
+      STR R5, .WriteString
+      B loop
+      HALT
+validate:
+      STR R4, .WriteString
+      B validation
+remaining: .ASCIZ "Remaining"
+userInput: .ASCIZ "\nHow Many do you want to remove (1-3)? : "
+num:  .BLOCK 128
+check: .ASCIZ "Please enter a valid number(1-3)!!\n"
+space: .ASCIZ "\n"

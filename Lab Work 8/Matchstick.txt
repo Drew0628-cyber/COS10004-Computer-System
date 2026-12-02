@@ -1,0 +1,66 @@
+      MOV R0, #remaining ; Address of "Remaining\n"
+      MOV R1, #15       ; Value 15
+      MOV R2, #userinput ; Address of "How many do you want to remove (1 - 3)? "
+      MOV R3, #num      ; Address of a block for numbers (128 bytes)
+      MOV R4, #validationcheck ; Address of "\nPlease enter a number from 1 to 3: "
+      MOV R5, #space    ; Address of "\n"
+      MOV R8, #computerchose ; Address of "Computer Chose: "
+      MOV R9, #computerw ; Address of "\nYou Lose! Computer Wins"
+      MOV R10, #playerw ; Address of "\nYou Win!"
+      MOV R11, #gw      ; Address of "\nGame Over."
+      STR R1, .WriteSignedNum ; Writes the numeric value 15 to output
+      STR R0, .WriteString ; Writes "Remaining\n" to output
+loop:
+      STR R2, .WriteString ; Asks user how many do you want to remove 1-3
+validating:
+      LDR R3, .InputNum ; User input for num
+      CMP R3, #3        ; Compares num to 3
+      BGT validation    ; If greater than 3, jumps to validating
+      CMP R3, #1        ; Compares num to 1
+      BLT validation    ; If less than 1, jumps to validating
+      STR R3, .WriteSignedNum ; Displays input num next to question
+substract1:
+      SUB R1, R1, R3    ; Subtracts remaining value - num
+      STR R5, .WriteString ; Moves "# Remaining" to next line
+      STR R1, .WriteSignedNum
+      STR R0, .WriteString
+      CMP R1, #1
+      BEQ PlayerWins
+computer:
+      LDR R7, .Random
+      AND R7, R7, #3
+      CMP R7, #1
+      BLT computer
+      CMP R7, R1
+      BGT computer
+      BEQ computer
+      STR R8, .WriteString
+      STR R7, .WriteSignedNum
+      STR R5, .WriteString
+      SUB R1, R1, R7
+      STR R1, .WriteSignedNum
+      STR R0, .WriteString
+      CMP R1, #1
+      BEQ PlayerWins
+      B loop
+ComputerWins:
+      STR R9, .WriteString ; Outputs "You Lose! Computer Wins"
+      B gameend         ; Jumps to game end
+PlayerWins:
+      STR R10, .WriteString ; Outputs "You Win!"
+gameend:
+      STR R11, .WriteString ; Outputs "Game Over."
+      HALT              ; Pauses CPU processing
+validation:
+      STR R4, .WriteString ; If number is greater than 3 or less than 1, writes validationcheck to ask user for number again
+      B validating      ; Jumps back to validating to get input again from user and then validate it to be 1-3 all over
+; variables
+remaining: .ASCIZ "Remaining\n"
+userinput: .ASCIZ "How many do you want to remove (1 - 3)? "
+num:  .BLOCK 128
+validationcheck: .ASCIZ "\nPlease enter a number from 1 to 3: "
+space: .ASCIZ "\n"
+computerchose: .ASCIZ "Computer Chose: "
+computerw: .ASCIZ "\nYou Lose! Computer Wins"
+playerw: .ASCIZ "\nYou Win!"
+gw:   .ASCIZ "\nGame Over."
