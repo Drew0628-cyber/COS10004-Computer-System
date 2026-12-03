@@ -23,7 +23,7 @@ The final design incorporates binary inputs, logic components, arithmetic operat
 - Input and output handling using LEDs and switches.
 - Progressive circuit development and testing.
 
-**Project Files:** [Assignment 1](./Assignment1_AndrewCheah/)
+**Project Files:** [Assignment 1](./Assignment1/)
 
 ## Assignment 2 – ARMlite Assembly Matchstick Game
 
@@ -50,7 +50,7 @@ This assignment involved developing an interactive matchstick game using ARMlite
 - Replay functionality.
 - Graphical representation of remaining matchsticks.
 
-**Project Files:** [Assignment 2](./AndrewCheahKimTeik_Assignment%202/)
+**Project Files:** [Assignment 2](./Assignment2/)
 
 ## Practical Laboratory Work
 
